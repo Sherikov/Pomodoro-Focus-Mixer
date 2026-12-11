@@ -1,22 +1,22 @@
 :root {
-    --bg-gradient-rain: linear-gradient(#4a5863, #36434c);
-    --bg-main: #F6F3EB;
-    --bg-second: #ede6d8;
+    /* Warm paper palette with terracotta as the focus accent */
+    --bg-main: #F8F5EE;
+    --bg-second: #EEE8DC;
     --bg-fire: linear-gradient(#FDF4E7, #FBEAD2);
+    --bg-gradient-rain: linear-gradient(#4a5863, #36434c);
 
-    --card-main: rgba(239, 231, 216, 0.4);
-    --card-border: 1px solid rgba(215, 204, 186, 0.5);
+    --card-main: #F3EEE4;
+    --card-border: 1px solid #DED5C6;
     --card-input: #F4EFE6;
 
-    --terakota: #C86237;
-    --terakota-hover: #B4532B;
-    --leaf: #4f6e47;
-    --rain: #4b6e82;
-    --fire: #e06d28;
+    --terakota: #B85F3D;
+    --terakota-hover: #9F4D30;
+    --leaf: #58734F;
+    --rain: #557487;
+    --fire: #C66A35;
 
-    --text-color: #2c2621;
-    --text-second-color: #7a7165;
-
+    --text-color: #28251F;
+    --text-second-color: #746C60;
     --font-main: Newsreader;
     --font-timer: 'Inter', sans-serif;
 
@@ -24,22 +24,19 @@
     --border-radius-sound: 18px;
     --bt-mode: 9999px;
 
-    --shadow-main: 5px 10px 30px -5px rgba(80, 60, 40, 0.06), 0 2px 6px rgba(80, 60, 40, 0.03);
-    --shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.04);
+    --shadow-main: 0 8px 24px rgba(62, 48, 31, 0.07), 0 1px 3px rgba(62, 48, 31, 0.05);
+    --shadow-inset: inset 0 2px 4px rgba(40, 37, 31, 0.05);
 
-    --bt-timer-mode: 1px solid rgba(222, 212, 195, 1);
-    --bt-timer-txt-color: rgba(116, 103, 87, 1);
-
-    --bt-start-active: #746654;
-    --bt-restart-border: 1.5px solid rgba(215, 204, 186, 0.7);
+    --bt-timer-mode: 1px solid #DED5C6;
+    --bt-timer-txt-color: #625A4F;
+    --bt-start-active: #754B3B;
+    --bt-restart-border: 1.5px solid #D7CCBA;
     --bt-restart-bg: #FAF6EE;
-    --bt-restart-bg-before:#746654;
+    --bt-restart-bg-before: #625A4F;
 
-    --variant-bt-color:  rgba(116, 103, 87, 1);
-    --variant-bt-border:  1px solid rgba(222, 212, 195, 1);
-    --variant-bt-border-active: rgba(186, 105, 69, 1);
-    --variant-bt-color-active:rgba(139, 68, 34, 1);
-
-    --icon-color: rgba(95, 84, 68, 1);
-
+    --variant-bt-color: #625A4F;
+    --variant-bt-border: 1px solid #DED5C6;
+    --variant-bt-border-active: #B85F3D;
+    --variant-bt-color-active: #8F472E;
+    --icon-color: #5F5444;
 }

@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-@import url('/CSS/variables.css');
+@import url('../CSS/variables.css');
 
 
 * {
@@ -105,7 +105,7 @@ header {
 .timer {
     width: 288px;
     height: 288px;
-    background-image: url("/img/clock-face-dial-container.svg");
+    background-image: url("../img/clock-face-dial-container.svg");
     background-size: cover;
     background-position: center;
     display: flex;
@@ -607,12 +607,19 @@ header {
 
 /* Volume Slider Styling */
 .volume-slider {
+    --progress: 0%;
     -webkit-appearance: none;
     width: 100%;
     height: 6px;
-    background: linear-gradient(to left, #ecd1a6, #E2DBD0);
+    background: linear-gradient(to right,
+            #B85F3D 0%,
+            #B85F3D var(--progress),
+            #b8603d28 var(--progress),
+            #b8603d28 100%);
     border-radius: var(--bt-mode);
     outline: none;
+    accent-color: white;
+    transition: transform 0.15s ease;
 }
 
 .volume-slider::-webkit-slider-thumb {
@@ -626,4 +633,57 @@ header {
     transition: 0.2s;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
     border: 1px solid rgba(213, 204, 192, 1);
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+}
+
+/* Shared palette details and clear active/focus states */
+.btn-timer:hover:not(.active),
+.variant-btn:hover:not(.active) {
+    background-color: #E8E0D2;
+    color: var(--text-color);
+}
+
+.btn-timer.active {
+    color: var(--variant-bt-color-active);
+    box-shadow: 0 2px 8px rgba(70, 54, 36, 0.12);
+}
+
+.sound-card.active {
+    border-color: var(--variant-bt-border-active);
+    box-shadow: 0 0 0 1px rgba(184, 95, 61, 0.25), var(--shadow-main);
+    background-color: #F2E9DC;
+}
+
+.sound-card.active .icon-container {
+    background-color: #F2E9DC;
+    border-color: var(--terakota);
+    color: var(--terakota);
+}
+
+.sound-card.active .card-icon {
+    background-color: var(--terakota);
+}
+
+.sound-card.active .card-icon--emoji {
+    color: var(--terakota);
+}
+
+
+
+.variant-btn-reset:focus-visible,
+.btn-timer:focus-visible,
+.variant-btn:focus-visible,
+.btn-start:focus-visible,
+.btn-restart:focus-visible,
+.modal-btn:focus-visible,
+.input-btn:focus-visible {
+    outline: 2px solid var(--terakota);
+    outline-offset: 2px;
+}
+
+.sounds-grid::-webkit-scrollbar-thumb {
+    background: #C9BDAA;
 }
