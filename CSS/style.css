@@ -11,13 +11,34 @@
 }
 
 body {
-    background-color: var(--bg-second);
+    --atmosphere-top: #F8F5EE;
+    --atmosphere-mid: #F4EFE6;
+    --atmosphere-bottom: #EEE8DC;
+    background: linear-gradient(180deg, var(--atmosphere-top) 0%, var(--atmosphere-mid) 52%, var(--atmosphere-bottom) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
     width: 100%;
     min-height: 100vh;
+    transition: background 0.7s ease;
+}
+
+.app-container {
+    --app-bg-alpha: 1;
+    position: relative;
+    z-index: 1;
+    background-color: rgba(248, 245, 238, var(--app-bg-alpha));
+    transition: background-color 0.5s ease;
+}
+
+.weather-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
 }
 
 /* ---- Header ---- */
@@ -45,7 +66,6 @@ header {
 .app-container {
     width: fit-content;
     height: 90%;
-    background-color: var(--bg-main);
     padding: 36px;
     border-radius: var(--border-radius-container);
     display: flex;
@@ -270,7 +290,6 @@ header {
     border-color: var(--variant-bt-border-active);
     box-shadow: 0 0 0 1px var(--variant-bt-border-active), 0 0 0 3px rgba(234, 223, 208, 1);
     color: var(--variant-bt-color-active);
-    font-weight: bold;
 }
 
 /*----- Modal window -----*/
@@ -503,7 +522,8 @@ header {
 
 .sound-variants {
     justify-content: start;
-    column-gap: 8px;
+    column-gap: 16px;
+    padding: 0px 10px;
 }
 
 .variant-btn-reset {
@@ -514,15 +534,9 @@ header {
 }
 
 .variant-btn-reset:hover {
-
     border-radius: var(--bt-mode);
     background-color: var(--bg-second);
     cursor: pointer;
-    transition: color 0.15s, border-color 0.15s, box-shadow 0.15s;
-    border-color: var(--variant-bt-border-active);
-    box-shadow: 0 0 0 1px var(--variant-bt-border-active), 0 0 0 3px rgba(234, 223, 208, 1);
-    font-weight: bold;
-
 }
 
 
@@ -532,7 +546,7 @@ header {
     gap: 15px;
     overflow-y: auto;
     max-height: 450px;
-    padding: 10px;
+    padding: 20px;
 }
 
 /* Custom Scrollbar */
@@ -558,13 +572,6 @@ header {
     overflow: hidden;
 
 }
-
-
-.sound-card.active {
-    box-shadow: 0px 0px 10px 0px rgb(194 49 98);
-}
-
-
 
 .card-header {
     display: flex;

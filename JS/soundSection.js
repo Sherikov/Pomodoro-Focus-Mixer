@@ -1,9 +1,30 @@
 import { soundsData } from "./db.js";
+import { WeatherEffects } from "./weatherEffects.js";
 // --- 4. Mixer Logic & Audio Handling ---
 const grid = document.getElementById("sounds-grid");
 const audioPlayers = {};
 
 const savedState = JSON.parse(localStorage.getItem("focusMixerState")) || {}; // Load state from LocalStorage
+const weatherEffects = new WeatherEffects();
+
+function updateWeatherEffects() {
+  const getActiveVolume = (soundId) => {
+    const card = document.querySelector(`[data-sound-id="${soundId}"]`);
+    return card?.classList.contains("active")
+      ? Number(card.querySelector(".volume-slider").value)
+      : 0;
+  };
+
+  weatherEffects.update({
+    rain: getActiveVolume("rain"),
+    beach: getActiveVolume("beach"),
+    river: getActiveVolume("river"),
+    forest: getActiveVolume("forest"),
+    fire: getActiveVolume("fire"),
+    keyboard: getActiveVolume("keyboard"),
+    thunder: getActiveVolume("thunder"),
+  });
+}
 
 function updateProgress(el) {
   const min = Number(el.min) || 0;
@@ -17,6 +38,7 @@ export function initMixer() {
     // Create Audio object with local path
     const audio = new Audio(sound.src);
     audio.loop = true;
+    audio.preload = "none";
     audioPlayers[sound.id] = audio;
 
     // Restore user settings
@@ -24,8 +46,9 @@ export function initMixer() {
     audio.volume = userSetting.vol;
 
     // Create HTML Card
-    const card = document.createElement("div");
+    const card = document.createElement("button");
     card.className = `sound-card ${userSetting.active ? "active" : ""}`;
+    card.dataset.soundId = sound.id;
 
     // If icon is a file path, render as a masked div (colorable via CSS);
     // otherwise render as text (emoji)
@@ -52,6 +75,7 @@ export function initMixer() {
         playPromise.catch((error) => {
           console.log("Autoplay prevented. User interaction required.");
           card.classList.remove("active");
+          updateWeatherEffects();
         });
       }
     }
@@ -67,6 +91,7 @@ export function initMixer() {
       } else {
         audio.pause();
       }
+      updateWeatherEffects();
       saveState();
     });
 
@@ -74,9 +99,17 @@ export function initMixer() {
 
     const slider = card.querySelector("input");
     slider.addEventListener("input", (e) => {
-      const vol = e.target.value;
+      const vol = Number(e.target.value);
       audio.volume = vol;
       updateProgress(slider);
+      if (vol > 0) {
+        card.classList.add("active");
+        audio.play();
+      } else {
+        card.classList.remove("active");
+        audio.pause();
+      }
+      updateWeatherEffects();
       saveState();
     });
 
@@ -86,6 +119,7 @@ export function initMixer() {
 
     grid.appendChild(card);
   });
+  updateWeatherEffects();
 }
 
 function saveState() {
@@ -140,6 +174,7 @@ function activatePreset(presetName) {
       updateProgress(slider);
     }
   });
+  updateWeatherEffects();
   saveState();
 }
 
@@ -175,6 +210,7 @@ if (resetSoundsBtn) {
       updateProgress(slider);
     });
 
+    updateWeatherEffects();
     saveState();
   });
 }
