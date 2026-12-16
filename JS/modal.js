@@ -1,5 +1,3 @@
-
-
 const closeModal = document.querySelector("#closeModal");
 const modal = document.querySelector("#modal");
 const increaseBtn = document.querySelector(".increase");
@@ -7,20 +5,17 @@ const decreaseBtn = document.querySelector(".decrease");
 const modalInput = document.querySelector("#modal-input");
 const acceptBtn = document.querySelector(".accept-btn");
 const cancelBtn = document.querySelector(".cancel-btn");
+const appRoot = document.querySelector(".app-container");
 
-// Modal window
 document.addEventListener("open-custom-time-modal", () => {
+  appRoot.inert = true;
   modal.classList.remove("hidden");
 });
 
 function close() {
   modal.classList.add("hidden");
+  appRoot.inert = false;
 }
-
-function openModal() {
-  modal.classList.remove("hidden");
-}
-
 closeModal.addEventListener("click", close);
 
 modal.addEventListener("click", (event) => {
@@ -59,7 +54,9 @@ acceptBtn.addEventListener("click", (event) => {
   }
 
   modalInput.setCustomValidity("");
-  document.dispatchEvent(new CustomEvent("custom-time-accepted", { detail: mins }));
+  document.dispatchEvent(
+    new CustomEvent("custom-time-accepted", { detail: mins }),
+  );
   close();
 });
 

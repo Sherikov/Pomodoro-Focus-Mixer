@@ -120,7 +120,7 @@ export class WeatherEffects {
     document.body.style.setProperty("--atmosphere-top", colors.top);
     document.body.style.setProperty("--atmosphere-mid", colors.middle);
     document.body.style.setProperty("--atmosphere-bottom", colors.bottom);
-    this.app.style.setProperty("--app-bg-alpha", (1 - strongestVolume * 0.45).toFixed(2));
+    this.app.style.setProperty("--app-bg-alpha", (1 - strongestVolume * 0.45).toFixed(2)); // changing opacity of app-container when volume > 45
 
     if (!this.hasActiveEffects()) {
       this.stop();
