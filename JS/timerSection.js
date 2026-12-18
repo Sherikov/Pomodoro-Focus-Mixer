@@ -30,8 +30,7 @@ document.addEventListener("custom-time-accepted", (event) => {
 // Mode configurations
 const modes = {
   Focus: { time: 25 },
-  "Short break": { time: 5 },
-  "Long break": { time: 15 },
+  Break: { time: 10 },
 };
 
 function updateDisplay() {
