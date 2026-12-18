@@ -28,6 +28,7 @@
     --shadow-inset: inset 0 2px 4px rgba(40, 37, 31, 0.05);
 
     --bt-timer-mode: 1px solid #DED5C6;
+    --bt-start: #cd4b19;
     --bt-timer-txt-color: #625A4F;
     --bt-start-active: #754B3B;
     --bt-restart-border: 1.5px solid #D7CCBA;

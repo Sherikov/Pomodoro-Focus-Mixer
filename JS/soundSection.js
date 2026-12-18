@@ -66,7 +66,7 @@ export function initMixer() {
                 <span class="card-name">${sound.name}</span>
             </div>
           
-            <input type="range" class="volume-slider" min="0" max="1" step="0.01" value="${userSetting.vol}">
+            <input type="range"  aria-label="slider" class="volume-slider" min="0" max="1" step="0.01" value="${userSetting.vol}">
         `;
 
     // Handle Autoplay policy

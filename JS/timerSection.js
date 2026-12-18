@@ -12,6 +12,9 @@ let totalTime = 25 * 60;
 let timeLeft = totalTime;
 let isRunning = false;
 
+const audio = new Audio("../sounds/timer.mp3");
+const countPomodoro = document.querySelector("#counter-pomodoro");
+const countBreak = document.querySelector("#counter-break");
 const display = document.querySelector(".time");
 const modeLabel = document.querySelector(".mode");
 const toggleBtn = document.querySelector(".btn-start");
@@ -27,6 +30,7 @@ document.addEventListener("custom-time-accepted", (event) => {
   resetTimer();
 });
 
+audio.preload = "none";
 // Mode configurations
 const modes = {
   Focus: { time: 25 },
@@ -55,6 +59,22 @@ function updateDisplay() {
   document.title = `${display.innerText} - ${modeLabel.innerText}`;
 }
 
+const savedCounts = JSON.parse(localStorage.getItem("Count") || "{}");
+let pomodoroCount =
+  Number(countPomodoro.textContent) || Number(savedCounts.focus) || 0;
+let breakCount =
+  Number(countBreak.textContent) || Number(savedCounts.break) || 0;
+
+countPomodoro.textContent = pomodoroCount;
+countBreak.textContent = breakCount;
+
+function saveCount() {
+  const count = {
+    focus: countPomodoro.textContent,
+    break: countBreak.textContent,
+  };
+  localStorage.setItem("Count", JSON.stringify(count));
+}
 function toggleTimer() {
   if (isRunning) {
     // Pause
@@ -78,7 +98,17 @@ function toggleTimer() {
         isRunning = false;
         toggleBtn.classList.remove("active");
         toggleBtnContent.innerText = "Start";
-        alert("Focus Session Complete!");
+        if (modeLabel.innerText.trim().toUpperCase() === "FOCUS") {
+          pomodoroCount++;
+          countPomodoro.textContent = pomodoroCount;
+        } else if (modeLabel.innerText.trim().toUpperCase() === "BREAK") {
+          breakCount++;
+          countBreak.textContent = breakCount;
+        }
+        saveCount();
+
+        audio.volume = 0.75;
+        audio.play();
       }
     }, 1000);
   }

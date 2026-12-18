@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Focus Flow | Pomodoro Mixer</title>
+    <meta name="description" content="Pomodoro and Sound Mixer">
+    <title>KodoFocus</title>
     <link rel="stylesheet" href="./CSS/style.css" />
   </head>
   <body>
@@ -11,8 +12,57 @@
     <main class="app-container">
       <!-- Header -->
       <header class="header">
-        <h1>KodoFocus</h1>
-        <h2>Timer and live-sound</h2>
+        <div class="header-title">
+          <h1>KodoFocus</h1>
+          <h2>Timer and live-sound</h2>
+        </div>
+        <div class="counter-container">
+          <span class="counter">
+            <span id="counter-pomodoro" class="count"></span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-label="Pomodoro"
+            >
+              <path
+                d="M12 6c-4.5 0-8 3-8 7.5C4 18 7.5 21 12 21s8-3 8-7.5C20 9 16.5 6 12 6z"
+                stroke="#C86237"
+                fill="#C86237"
+                fill-opacity="0.12"
+              ></path>
+              <path d="M12 6V3" stroke="#4F6E47"></path>
+              <path
+                d="M12 6c-1.5-2-3.5-2-4.5-1.5C9 5.5 10.5 6 12 6z"
+                stroke="#4F6E47"
+              ></path>
+              <path
+                d="M12 6c1.5-2 3.5-2 4.5-1.5C15 5.5 13.5 6 12 6z"
+                stroke="#4F6E47"
+              ></path>
+            </svg>
+          </span>
+          <span class="counter">
+            <span id="counter-break" class="count"></span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#4F6E47"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-label="Breaks"
+            >
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+              <line x1="6" y1="2" x2="6" y2="4"></line>
+              <line x1="10" y1="2" x2="10" y2="4"></line>
+              <line x1="14" y1="2" x2="14" y2="4"></line>
+            </svg>
+          </span>
+        </div>
       </header>
 
       <!-- Main section-->
@@ -33,6 +83,7 @@
             <div
               class="progress-bar"
               role="progressbar"
+              aria-label="Progress Bar"
               aria-valuenow="0"
               aria-valuemin="0"
               aria-valuemax="100"
@@ -48,7 +99,7 @@
                   <button class="btn-start">
                     <span class="btn-start-content">Start</span>
                   </button>
-                  <button class="btn-restart"></button>
+                  <button class="btn-restart" aria-label="Restart timer button"></button>
                 </div>
               </div>
             </div>
