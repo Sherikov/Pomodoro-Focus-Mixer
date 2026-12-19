@@ -79,6 +79,7 @@ export class WeatherEffects {
     this.width = 0;
     this.height = 0;
     this.pixelRatio = 1;
+    this.reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     this.resize = this.resize.bind(this);
     this.draw = this.draw.bind(this);
@@ -101,6 +102,7 @@ export class WeatherEffects {
   }
 
   hasActiveEffects() {
+    if (this.reducedMotionQuery.matches) return false;
     return Object.values(this.sounds).some((volume) => volume > 0) || this.keyPresses.length > 0;
   }
 
@@ -236,15 +238,18 @@ export class WeatherEffects {
     }
 
     // Storm cloud wash and sheet lightning.
-    if (rainVol > 0) {
-      const clouds = ctx.createLinearGradient(0, 0, 0, height * 0.42);
-      clouds.addColorStop(0, `rgba(28, 39, 48, ${Math.min(0.65, rainVol * 0.58)})`);
-      clouds.addColorStop(1, "rgba(28, 39, 48, 0)");
-      ctx.fillStyle = clouds;
-      ctx.fillRect(0, 0, width, height * 0.42);
+    if (rainVol > 0 || thunder > 0) {
+      if (rainVol > 0) {
+        const clouds = ctx.createLinearGradient(0, 0, 0, height * 0.42);
+        clouds.addColorStop(0, `rgba(28, 39, 48, ${Math.min(0.65, rainVol * 0.58)})`);
+        clouds.addColorStop(1, "rgba(28, 39, 48, 0)");
+        ctx.fillStyle = clouds;
+        ctx.fillRect(0, 0, width, height * 0.42);
+      }
 
-      const lightningChance = thunder > 0 ? 0.0045 + thunder * 0.002 : 0.0045;
-      if (rainVol >= 0.8 && Math.random() < lightningChance) this.lightningAlpha = 0.28 * Math.max(rainVol, thunder);
+      const canLightning = thunder > 0 || rainVol >= 0.8;
+      const lightningChance = thunder > 0 ? 0.0045 + thunder * 0.006 : 0.0045;
+      if (canLightning && Math.random() < lightningChance) this.lightningAlpha = 0.28 * Math.max(rainVol, thunder);
       if (this.lightningAlpha > 0.005) {
         const flash = ctx.createLinearGradient(0, 0, 0, height * 0.65);
         flash.addColorStop(0, `rgba(225, 240, 255, ${this.lightningAlpha})`);
@@ -253,7 +258,11 @@ export class WeatherEffects {
         ctx.fillRect(0, 0, width, height);
         this.lightningAlpha *= 0.86;
       }
+    } else {
+      this.lightningAlpha = 0;
+    }
 
+    if (rainVol > 0) {
       const targetRain = Math.floor(22 + Math.pow(rainVol, 1.3) * 95);
       while (this.rain.length < targetRain) this.rain.push(this.createRainDrop());
       this.rain.length = targetRain;
@@ -295,7 +304,6 @@ export class WeatherEffects {
     } else {
       this.rain = [];
       this.splashes = [];
-      this.lightningAlpha = 0;
     }
 
     // Wind carries leaves across the screen.

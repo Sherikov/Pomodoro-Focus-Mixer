@@ -1,12 +1,17 @@
 import { soundsData } from "./db.js";
 import { WeatherEffects } from "./weatherEffects.js";
 
-// --- 4. Mixer Logic & Audio Handling ---
+// --- Mixer Logic & Audio Handling ---
 const grid = document.getElementById("sounds-grid");
 const audioPlayers = {};
-
-const savedState = JSON.parse(localStorage.getItem("focusMixerState")) || {}; // Load state from LocalStorage
 const weatherEffects = new WeatherEffects();
+let savedState = {};
+
+try {
+  savedState = JSON.parse(localStorage.getItem("focusMixerState")) || {};
+} catch (err) {
+  console.warn("Can't read focusMixerState from localStorage:", err);
+}
 
 function updateWeatherEffects() {
   const getActiveVolume = (soundId) => {
@@ -34,6 +39,7 @@ function updateProgress(el) {
   const percent = ((val - min) / (max - min)) * 100;
   el.style.setProperty("--progress", `${percent}%`);
 }
+
 export function initMixer() {
   soundsData.forEach((sound) => {
     // Create Audio object with local path
@@ -47,7 +53,7 @@ export function initMixer() {
     audio.volume = userSetting.vol;
 
     // Create HTML Card
-    const card = document.createElement("button");
+    const card = document.createElement("div");
     card.className = `sound-card ${userSetting.active ? "active" : ""}`;
     card.dataset.soundId = sound.id;
 
@@ -59,15 +65,23 @@ export function initMixer() {
       : `<span class="card-icon card-icon--emoji">${sound.icon}</span>`;
 
     card.innerHTML = `
-            <div class="card-header">
-                <div class="icon-container">
-                    ${iconHtml}
-                </div>
-                <span class="card-name">${sound.name}</span>
-            </div>
+            <button type="button" class="card-toggle" aria-pressed="${userSetting.active}">
+              <div class="card-header">
+                  <div class="icon-container">
+                      ${iconHtml}
+                  </div>
+                  <span class="card-name">${sound.name}</span>
+              </div>
+            </button>
           
-            <input type="range"  aria-label="slider" class="volume-slider" min="0" max="1" step="0.01" value="${userSetting.vol}">
+            <input type="range" aria-label="${sound.name} volume" class="volume-slider" min="0" max="1" step="0.01" value="${userSetting.vol}">
         `;
+
+    const toggleBtn = card.querySelector(".card-toggle");
+    const setCardActive = (active) => {
+      card.classList.toggle("active", active);
+      toggleBtn.setAttribute("aria-pressed", String(active));
+    };
 
     // Handle Autoplay policy
     if (userSetting.active) {
@@ -75,7 +89,7 @@ export function initMixer() {
       if (playPromise !== undefined) {
         playPromise.catch((error) => {
           console.log("Autoplay prevented. User interaction required.");
-          card.classList.remove("active");
+          setCardActive(false);
           updateWeatherEffects();
         });
       }
@@ -86,9 +100,10 @@ export function initMixer() {
       // Ignore click if target is the slider
       if (e.target.type === "range") return;
 
-      const isActive = card.classList.toggle("active");
+      const isActive = !card.classList.contains("active");
+      setCardActive(isActive);
       if (isActive) {
-        audio.play();
+        playAudio(audio, card);
       } else {
         audio.pause();
       }
@@ -97,17 +112,16 @@ export function initMixer() {
     });
 
     // Handle Volume Slider
-
     const slider = card.querySelector("input");
     slider.addEventListener("input", (e) => {
       const vol = Number(e.target.value);
       audio.volume = vol;
       updateProgress(slider);
       if (vol > 0) {
-        card.classList.add("active");
-        audio.play();
+        setCardActive(true);
+        playAudio(audio, card);
       } else {
-        card.classList.remove("active");
+        setCardActive(false);
         audio.pause();
       }
       updateWeatherEffects();
@@ -123,11 +137,21 @@ export function initMixer() {
   updateWeatherEffects();
 }
 
+function setCardState(card, active) {
+  card.classList.toggle("active", active);
+  const toggleBtn = card.querySelector(".card-toggle");
+  if (toggleBtn) toggleBtn.setAttribute("aria-pressed", String(active));
+}
+
+function getCard(soundId) {
+  return grid.querySelector(`[data-sound-id="${soundId}"]`);
+}
+
 function saveState() {
   const state = {};
   soundsData.forEach((sound) => {
-    const index = soundsData.indexOf(sound);
-    const card = document.querySelectorAll(".sound-card")[index];
+    const card = getCard(sound.id);
+    if (!card) return;
     const slider = card.querySelector("input");
 
     state[sound.id] = {
@@ -135,43 +159,61 @@ function saveState() {
       vol: slider.value,
     };
   });
-  localStorage.setItem("focusMixerState", JSON.stringify(state));
+  try {
+    localStorage.setItem("focusMixerState", JSON.stringify(state));
+  } catch (err) {
+    console.warn("Can't save focusMixerState to localStorage:", err);
+  }
 }
 
-// --- 5. Sound Preset Logic ---
-const presetBtns = document.querySelectorAll(".sound-variants .variant-btn");
+// --- Sound Preset Logic ---
+const presetBtns = document.querySelectorAll(
+  ".sound-variants .variant-btn:not(.variant-btn-reset)",
+);
 const resetSoundsBtn = document.querySelector(".variant-btn-reset");
 
 const presets = {
-  "Sunny Grove": { forest: 0.35, river: 0.2 },
+  "Sunny Grove": { forest: 0.35, river: 0.2, bird: 0.25 },
   "Rainy Study": { river: 0.3, keyboard: 0.15 },
   "Thunderstorm and Fireplace": {
     rain: 0.25,
+    thunder: 0.35,
     fire: 0.4,
   },
 };
+function playAudio(audio, card) {
+  if (!audio.paused) return;
 
+  const playPromise = audio.play();
+  if (playPromise !== undefined) {
+    playPromise.catch((err) => {
+      console.warn("Audio play prevented:", err);
+      setCardState(card, false);
+      updateWeatherEffects();
+      saveState();
+    });
+  }
+}
 function activatePreset(presetName) {
   const preset = presets[presetName];
   if (!preset) return;
 
-  // Stop all sounds first
-  stopAllSounds();
+  stopAllSounds(); // Stop all sounds first
 
-  // Activate only sounds in the preset
-  const cards = document.querySelectorAll(".sound-card");
-  soundsData.forEach((sound, index) => {
-    const card = cards[index];
+  soundsData.forEach((sound) => {
+    // Activate only sounds in the preset
+    const card = getCard(sound.id);
     const audio = audioPlayers[sound.id];
+    if (!card || !audio) return;
 
     if (Object.hasOwn(preset, sound.id)) {
       const volume = preset[sound.id];
       const slider = card.querySelector(".volume-slider");
 
-      card.classList.add("active");
+      setCardState(card, true);
       slider.value = volume;
       audio.volume = volume;
-      audio.play();
+      playAudio(audio, card);
       updateProgress(slider);
     }
   });
@@ -180,11 +222,11 @@ function activatePreset(presetName) {
 }
 
 function stopAllSounds() {
-  const cards = document.querySelectorAll(".sound-card");
-  soundsData.forEach((sound, index) => {
-    const card = cards[index];
+  soundsData.forEach((sound) => {
+    const card = getCard(sound.id);
     const audio = audioPlayers[sound.id];
-    card.classList.remove("active");
+    if (!card || !audio) return;
+    setCardState(card, false);
     audio.pause();
     audio.currentTime = 0;
   });
@@ -193,19 +235,28 @@ function stopAllSounds() {
 
 presetBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
-    presetBtns.forEach((b) => b.classList.remove("active"));
+    presetBtns.forEach((b) => {
+      b.classList.remove("active");
+      b.setAttribute("aria-pressed", "false");
+    });
     btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
     activatePreset(btn.textContent.trim());
   });
 });
 
 if (resetSoundsBtn) {
   resetSoundsBtn.addEventListener("click", () => {
-    presetBtns.forEach((b) => b.classList.remove("active"));
+    presetBtns.forEach((b) => {
+      b.classList.remove("active");
+      b.setAttribute("aria-pressed", "false");
+    });
     stopAllSounds();
 
-    soundsData.forEach((sound, index) => {
-      const slider = document.querySelectorAll(".volume-slider")[index];
+    soundsData.forEach((sound) => {
+      const card = getCard(sound.id);
+      if (!card) return;
+      const slider = card.querySelector(".volume-slider");
       slider.value = 0;
       audioPlayers[sound.id].volume = 0;
       updateProgress(slider);

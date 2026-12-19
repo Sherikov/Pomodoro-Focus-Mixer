@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import url('../CSS/variables.css');
 
 
@@ -21,6 +19,7 @@ body {
     flex-direction: column;
     width: 100%;
     min-height: 100vh;
+    padding: 24px 0;
     transition: background 0.7s ease;
 }
 
@@ -151,9 +150,9 @@ header {
 }
 
 .btn-timer.active {
-    box-shadow: var(--shadow-main), 1px 1px 5px rgb(1 1 1 / 50%);
+    box-shadow: 0 2px 8px rgba(70, 54, 36, 0.12);
     background-color: var(--bg-main);
-    color: black;
+    color: var(--variant-bt-color-active);
 }
 
 /* ----- Timer -----*/
@@ -457,7 +456,7 @@ header {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.15s ease, transform 0.1s active;
+    transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
 .input-btn:hover {
@@ -484,7 +483,8 @@ header {
     font-size: 34px;
     font-weight: 700;
     color: var(--text-color, #2c2621);
-    width: 58px;
+    min-width: 58px;
+    width: 78px;
     text-align: right;
     padding: 0;
     outline: none;
@@ -529,7 +529,7 @@ header {
     font-family: var(--font-timer);
     font-weight: 500;
     cursor: pointer;
-    transition: background-color 0.15s ease, transform 0.1s active;
+    transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
 .accept-btn:hover {
@@ -580,20 +580,10 @@ header {
 .sounds-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: max-content;
+    align-content: start;
     gap: 15px;
-    overflow-y: auto;
-    max-height: 450px;
     padding: 20px;
-}
-
-/* Custom Scrollbar */
-.sounds-grid::-webkit-scrollbar {
-    width: 5px;
-}
-
-.sounds-grid::-webkit-scrollbar-thumb {
-    background: #444;
-    border-radius: 10px;
 }
 
 /* Sound Card */
@@ -606,8 +596,28 @@ header {
     cursor: pointer;
     transition: all 0.3s ease;
     position: relative;
-    overflow: hidden;
+}
 
+.sound-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.card-toggle {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.card-toggle:focus-visible {
+    outline: 2px solid var(--terakota);
+    outline-offset: 4px;
 }
 
 .card-header {
@@ -729,10 +739,7 @@ header {
     color: var(--text-color);
 }
 
-.btn-timer.active {
-    color: var(--variant-bt-color-active);
-    box-shadow: 0 2px 8px rgba(70, 54, 36, 0.12);
-}
+
 
 .sound-card.active {
     border-color: var(--variant-bt-border-active);
@@ -755,22 +762,20 @@ header {
 }
 
 
-
+/*---- Focus ----*/
 .variant-btn-reset:focus-visible,
 .btn-timer:focus-visible,
 .variant-btn:focus-visible,
 .btn-start:focus-visible,
 .btn-restart:focus-visible,
 .modal-btn:focus-visible,
+.modal-close:focus-visible,
 .input-btn:focus-visible {
     outline: 2px solid var(--terakota);
     outline-offset: 2px;
 }
 
-.sounds-grid::-webkit-scrollbar-thumb {
-    background: #C9BDAA;
-}
-
+/*---- Adaptive  ----*/
 @media (min-width: 1024px) and (max-width: 1439px) {
     .app-container {
         width: calc(100% - 48px);
@@ -885,6 +890,17 @@ header {
         border: 0;
     }
 
+    .btn-start {
+        width: 60px;
+        min-width: 60px;
+        padding: 8px;
+    }
+
+    .btn-start::before {
+        width: 20px;
+        height: 20px;
+    }
+
     .count {
         font-size: 1.1em;
     }
@@ -924,19 +940,9 @@ header {
         font-size: 11px;
     }
 
-    .btn-start {
-        width: 60px;
-        min-width: 60px;
-        padding: 8px;
-    }
-
-    .btn-start::before {
-        width: 20px;
-        height: 20px;
-    }
-
     .sounds-grid {
         gap: 10px;
+        grid-template-columns: 1fr;
     }
 
     .sound-card {

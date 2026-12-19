@@ -1,6 +1,4 @@
-# Pomodoro-Focus-Mixer
-
-# 🍅 Pomodoro Focus Mixer
+# 🍅 KodoFocus — Pomodoro Focus Mixer
 
 A modern productivity tool that combines a customizable **Pomodoro Timer** with an ambient **Sound Mixer**. Designed to help you enter a state of deep flow by masking distracting noises with calming soundscapes like Rain, Forest, or Cafe ambiance.
 
@@ -12,7 +10,7 @@ A modern productivity tool that combines a customizable **Pomodoro Timer** with 
 
 - **⏱ Smart Timer:**
   - Classic 15/25/45 minute modes.
-  - Animated **SVG Circular Progress Bar**.
+  - Animated **CSS `conic-gradient` Circular Progress Bar**.
   - Visual and Audio alerts when time is up.
 - **🎧 Audio Mixer (Soundboard):**
   - Multi-track support (Play Rain + Fire + Keyboard).
@@ -30,32 +28,33 @@ A modern productivity tool that combines a customizable **Pomodoro Timer** with 
 ## 📂 Project Structure
 
 ```text
-pomodoro-mixer/
+Pomodoro-Focus-Mixer/
 │
-├── index.html        # Main HTML file
-├── css/
-│   └── style.css     # Styling (Glassmorphism & Layouts)
-|   └── variable.css     # CSS variable
-├── js/
-│   └── script.js           # Logic (main script)
-|   └── modal.js            # Modal window
-|   └── db.js               # Sound database
-|   └── soundSection.js     # Logic (Audio, LocalStorage)
-|   └── timerSection.js     # Logic (Timer)
-|   └── weatherEffects      # Logic (Background Effect)
-└── README.md         # Documentation
+├── index.html              # Main HTML file
+├── CSS/
+│   ├── style.css           # Styling (Layouts & Animations)
+│   └── variables.css       # CSS variables
+├── JS/
+│   ├── script.js           # Entry point
+│   ├── modal.js            # Custom time modal
+│   ├── db.js               # Sound database
+│   ├── soundSection.js     # Audio mixer & LocalStorage
+│   ├── timerSection.js     # Timer logic & LocalStorage
+│   └── weatherEffects.js   # Background canvas effects
+├── img/                    # SVG icons & clock dial
+├── sounds/                 # Ambient MP3 tracks (incl. thunder & timer alert)
+└── README.md               # Documentation
 ```
 
-🚀 How to Run
+## 🚀 How to Run
+
 Clone the repository:
 
-Bash
-
-```text
-git clone [https://github.com/Sherikov/pomodoro-mixer.git](https://github.com/Sherikov/pomodoro-mixer.git)
+```bash
+git clone https://github.com/Sherikov/Pomodoro-Focus-Mixer.git
 ```
 
-**Open index.html: Simply double-click the file to open it in your browser. No server required.**
+Because the project uses ES modules (`<script type="module">`), open it via a local server (for example, **VS Code Live Server**, `npx serve`, or `python -m http.server`). Opening `index.html` directly over `file://` will be blocked by browser CORS policies.
 
 ⚠️ Note on Audio Autoplay
 Modern browsers block audio from playing automatically to prevent spam. If you reload the page with sounds enabled, they might not play until you interact with the page (click anywhere). The code handles this gracefully by resetting the UI if autoplay is blocked.

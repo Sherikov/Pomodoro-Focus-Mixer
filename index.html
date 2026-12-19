@@ -3,13 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Pomodoro and Sound Mixer">
+    <meta name="description" content="Pomodoro and Sound Mixer" />
     <title>KodoFocus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./CSS/style.css" />
   </head>
   <body>
     <canvas class="weather-canvas" aria-hidden="true"></canvas>
+    
+    <!-- App Container-->
     <main class="app-container">
+
       <!-- Header -->
       <header class="header">
         <div class="header-title">
@@ -18,8 +27,9 @@
         </div>
         <div class="counter-container">
           <span class="counter">
-            <span id="counter-pomodoro" class="count"></span>
+            <span id="counter-pomodoro" class="count">0</span>
             <svg
+              role="img"
               viewBox="0 0 24 24"
               fill="none"
               stroke-width="2"
@@ -45,8 +55,9 @@
             </svg>
           </span>
           <span class="counter">
-            <span id="counter-break" class="count"></span>
+            <span id="counter-break" class="count">0</span>
             <svg
+              role="img"
               viewBox="0 0 24 24"
               fill="none"
               stroke="#4F6E47"
@@ -67,27 +78,28 @@
 
       <!-- Main section-->
       <section class="main-section">
+
         <!-- Timer section-->
         <div class="timer-section">
-          <!-- Timer section buttons-->
 
+          <!-- Timer section buttons-->
           <div class="btn-timer-mode">
-            <button class="btn-timer active">Focus</button>
-            <button class="btn-timer">Break</button>
+            <button class="btn-timer active" aria-pressed="true">Focus</button>
+            <button class="btn-timer" aria-pressed="false">Break</button>
           </div>
 
           <!-- Timer -->
           <div class="timer">
-            <!-- Progress Bar-->
 
+            <!-- Progress Bar-->
             <div
               class="progress-bar"
               role="progressbar"
               aria-label="Progress Bar"
-              aria-valuenow="0"
+              aria-valuenow="100"
               aria-valuemin="0"
               aria-valuemax="100"
-              style="--p: 0"
+              style="--p: 100"
             >
               <!-- Progress Value-->
               <div class="progress-value">
@@ -99,11 +111,15 @@
                   <button class="btn-start">
                     <span class="btn-start-content">Start</span>
                   </button>
-                  <button class="btn-restart" aria-label="Restart timer button"></button>
+                  <button
+                    class="btn-restart"
+                    aria-label="Restart timer button"
+                  ></button>
                 </div>
               </div>
             </div>
           </div>
+
           <!--Time variants btn-->
           <div class="variant-btn-container">
             <button class="variant-btn">15 min</button>
@@ -115,6 +131,7 @@
 
         <!-- Sound section -->
         <div class="sound-section">
+         
           <!-- Sound variants-->
           <div class="variant-btn-container sound-variants">
             <button class="variant-btn">Sunny Grove</button>
@@ -127,8 +144,15 @@
         </div>
       </section>
     </main>
+   
     <!-- Modal window -->
-    <div id="modal" class="modal hidden">
+    <div
+      id="modal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
       <div class="modal-content">
         <div class="modal-header">
           <div class="header-icon">
@@ -143,12 +167,14 @@
             </svg>
           </div>
 
-          <h2 class="modal-title">Own time</h2>
+          <h2 id="modal-title" class="modal-title">Own time</h2>
           <p class="modal-subtitle">
             Specify the duration of the focus session in minutes
           </p>
 
-          <button id="closeModal" class="modal-close">&times;</button>
+          <button id="closeModal" class="modal-close" aria-label="Close modal">
+            &times;
+          </button>
         </div>
         <div class="input-container">
           <button type="button" class="input-btn decrease">-5</button>
@@ -160,6 +186,7 @@
               type="number"
               value="25"
               min="5"
+              max="999"
               step="5"
             />
             <label for="modal-input" class="input-unit">min</label>
