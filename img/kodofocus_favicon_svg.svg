@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="tomatoGrad" x1="16" y1="16" x2="48" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D46B40"/>
+      <stop offset="100%" stop-color="#A84E29"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="22" y1="6" x2="42" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B8764"/>
+      <stop offset="100%" stop-color="#3E6145"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Stem & Leaves (Moss Green) -->
+  <path d="M32 16V8" stroke="#3E6145" stroke-width="4" stroke-linecap="round"/>
+  <path d="M32 15C26 9.5 19 10 17 13.5C21 16.5 27 17 32 15Z" fill="url(#leafGrad)"/>
+  <path d="M32 15C38 9.5 45 10 47 13.5C43 16.5 37 17 32 15Z" fill="url(#leafGrad)"/>
+
+  <!-- Tomato Body (Terracotta, no background) -->
+  <path d="M32 15C18.5 15 9 23.5 9 36.5C9 49.5 18.5 58 32 58C45.5 58 55 49.5 55 36.5C55 23.5 45.5 15 32 15Z" fill="url(#tomatoGrad)"/>
+
+  <!-- Subtle top highlight for depth -->
+  <path d="M18.5 25C21.5 21.5 26 19.5 32 19.5" stroke="#EAA182" stroke-width="2" stroke-linecap="round" stroke-opacity="0.45"/>
+
+  <!-- Timer Dial Ring (Warm Linen Cream) -->
+  <circle cx="32" cy="37" r="13.5" stroke="#FAF7F0" stroke-width="2.5" stroke-opacity="0.35"/>
+  <path d="M32 23.5A13.5 13.5 0 1 1 19.2 41.3" stroke="#FAF7F0" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Timer Hands -->
+  <path d="M32 37V29" stroke="#FAF7F0" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M32 37L38 40.5" stroke="#FAF7F0" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="32" cy="37" r="2.2" fill="#FAF7F0"/>
+</svg>
